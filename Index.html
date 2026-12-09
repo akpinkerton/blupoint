@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101325"><title>BLUpoint | Travel Planner</title>
+<style>
+:root{
+ --font-size-base:16px;--font-size-small:13px;--font-size-medium:18px;--font-size-large:24px;
+ --font-weight-normal:300;--font-weight-bold:600;
+ --color-bg-primary:#101325;--color-bg-secondary:#1a1f3a;--color-bg-tertiary:#2a3154;
+ --color-text-primary:#fff;--color-text-secondary:#aebaec;--color-text-muted:#a0a0a0;--color-text-subtle:#6c757d;
+ --color-accent-primary:#4E67C8;--color-accent-secondary:#8fa1e7;
+ --color-status-green:#92D050;--color-status-yellow:#FFC000;--color-status-red:#FF0000;--color-status-neutral:#4d4a4a;
+ --spacing-xs:5px;--spacing-sm:10px;--spacing-md:15px;--spacing-lg:20px;--spacing-xl:30px;
+ --radius-sm:4px;--radius-md:8px;--radius-lg:12px;
+ --shadow-sm:0 2px 4px rgba(0,0,0,.2);--shadow-md:0 4px 6px rgba(0,0,0,.3);--shadow-lg:0 8px 16px rgba(0,0,0,.5);
+ --transition-fast:.15s ease;--transition-base:.3s ease;--transition-slow:.5s ease;
+}
+*{box-sizing:border-box}html{background:var(--color-bg-primary)}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#2a3154 0%,var(--color-bg-primary) 58%);color:var(--color-text-primary);font:var(--font-weight-normal) var(--font-size-base)/1.6 'Bahnschrift SemiBold','Segoe UI',Arial,sans-serif;overflow-x:hidden;min-height:100vh}
+.app{max-width:1400px;margin:auto;min-height:100vh;padding:0 20px 30px}
+header{position:sticky;top:0;z-index:10;margin:0 -20px 22px;padding:16px 24px;background:rgba(16,19,37,.94);backdrop-filter:blur(14px);border-bottom:2px solid var(--color-accent-primary);display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:var(--shadow-md)}
+.brand{display:flex;gap:12px;align-items:center;min-width:0}.mark{border:1px solid var(--color-accent-secondary);color:var(--color-accent-secondary);border-radius:var(--radius-md);padding:8px 10px;font-weight:600;letter-spacing:.12em;background:rgba(78,103,200,.12)}.brand h1{font-size:20px;margin:0;color:#fff;text-transform:uppercase;letter-spacing:.25em;font-weight:600}.brand small{display:block;color:var(--color-text-secondary);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+button,input,select,textarea{font:inherit}button{cursor:pointer;transition:all var(--transition-base)}header button,.btn{border:1px solid var(--color-accent-primary);border-radius:var(--radius-md);padding:10px 13px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:#fff}header button{margin-left:5px}header button:hover,.btn:hover{background:var(--color-accent-primary);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+main{padding:0 0 20px}.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px;gap:12px}.intro h2{margin:0;color:#fff;font-size:24px;letter-spacing:.2em;text-transform:uppercase}.intro p{margin:5px 0 0;color:var(--color-text-secondary);font-size:14px}.pill{font-size:10px;background:rgba(78,103,200,.18);border:1px solid var(--color-accent-primary);border-radius:var(--radius-sm);padding:6px 10px;color:var(--color-accent-secondary);font-weight:600;letter-spacing:.13em}
+.layout{display:grid;grid-template-columns:minmax(320px,390px) minmax(0,1fr);gap:15px;align-items:start}.panel{background:linear-gradient(145deg,var(--color-bg-tertiary),var(--color-bg-secondary));border:1px solid var(--color-accent-primary);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md);min-width:0}.head{padding:15px 17px;border-bottom:1px solid rgba(143,161,231,.25);font-weight:600;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}.head span{color:var(--color-text-muted)!important;font-size:10px!important;letter-spacing:.04em}.body{padding:16px}.notice{background:rgba(78,103,200,.13);border:1px solid rgba(143,161,231,.5);border-radius:var(--radius-md);padding:11px 12px;font-size:12px;color:var(--color-text-secondary);margin-bottom:15px}
+label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--color-text-secondary);margin-bottom:5px}.field{min-width:0}.field input,.field select,.field textarea,.schedhead select{width:100%;border:1px solid var(--color-accent-primary);border-radius:var(--radius-md);padding:10px 11px;background:rgba(255,255,255,.05);color:var(--color-text-primary);font-family:'Bahnschrift Light','Segoe UI',Arial,sans-serif;font-size:15px;min-height:42px;transition:all var(--transition-base)}.field select option,.schedhead select option{background:var(--color-bg-secondary);color:#fff}.field input::placeholder,.field textarea::placeholder{color:#7782a5}.field input:focus,.field select:focus,.field textarea:focus,.schedhead select:focus{outline:none;border-color:var(--color-accent-secondary);box-shadow:0 0 0 3px rgba(78,103,200,.24)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}.tabs{display:flex;background:rgba(0,0,0,.22);padding:4px;border:1px solid rgba(78,103,200,.35);border-radius:var(--radius-md);gap:4px;margin-bottom:15px}.tabs button{flex:1;border:1px solid transparent;background:transparent;border-radius:var(--radius-sm);padding:9px 4px;color:var(--color-text-secondary);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}.tabs button.active{background:var(--color-accent-primary);border-color:var(--color-accent-secondary);color:#fff;box-shadow:var(--shadow-sm)}.btn{padding:11px 14px}.primary{background:var(--color-accent-primary);color:white;border-color:var(--color-accent-primary)}.secondary{background:rgba(255,255,255,.04);color:var(--color-text-secondary);border-color:rgba(143,161,231,.55)}.small{padding:6px 10px;font-size:10px}.check{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--color-text-secondary);letter-spacing:.04em}.check input{width:17px;height:17px;accent-color:var(--color-accent-primary)}.hidden{display:none!important}
+.legend{display:flex;gap:15px;flex-wrap:wrap;color:var(--color-text-muted);font-size:11px;margin:10px 0 16px}.legend span{display:flex;align-items:center;gap:6px}.sw{width:9px;height:9px;border-radius:2px}.hard{background:var(--color-accent-primary)}.suggested{background:var(--color-text-subtle)}.warning{background:var(--color-status-yellow)}
+.tripstrip{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 13px}.chip{background:rgba(255,255,255,.05);border:1px solid rgba(143,161,231,.35);border-radius:var(--radius-sm);padding:7px 10px;font-size:11px;color:var(--color-text-secondary)}.chip b{color:#fff}.schedhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.schedhead h3{margin:0;font-size:16px;letter-spacing:.14em;text-transform:uppercase}.schedhead select{width:auto;min-width:145px;padding:7px 9px;min-height:36px;font-size:12px}
+.day{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--color-accent-secondary);font-weight:600;margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid rgba(78,103,200,.35)}.item{display:grid;grid-template-columns:76px 4px minmax(0,1fr);gap:10px;margin-bottom:9px}.time{text-align:right;padding-top:9px;font-size:11px;color:var(--color-text-secondary);font-weight:600;font-variant-numeric:tabular-nums}.bar{border-radius:4px;background:var(--color-text-subtle);min-height:52px}.item.hard .bar{background:var(--color-accent-primary)}.item.warning .bar{background:var(--color-status-yellow)}.card{border:1px solid rgba(143,161,231,.28);border-left:3px solid var(--color-text-subtle);border-radius:var(--radius-md);padding:10px 12px;background:rgba(255,255,255,.035);transition:all var(--transition-base)}.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}.item.hard .card{border-left-color:var(--color-accent-primary);background:rgba(78,103,200,.09)}.item.warning .card{border-left-color:var(--color-status-yellow);background:rgba(255,192,0,.08)}.itemtop{display:flex;justify-content:space-between;gap:8px}.title{font-size:13px;font-weight:600;color:#fff}.kind{font-size:9px;text-transform:uppercase;color:var(--color-text-muted);font-weight:600;letter-spacing:.12em;white-space:nowrap}.meta{font-size:11px;color:var(--color-text-secondary);margin-top:3px}.actions{display:flex;gap:6px;margin-top:9px}.empty{text-align:center;padding:40px 15px;color:var(--color-text-muted);border:1px dashed rgba(143,161,231,.35);border-radius:var(--radius-md);background:rgba(0,0,0,.1)}.empty b{display:block;color:var(--color-text-primary);font-size:15px;margin-bottom:5px;text-transform:uppercase;letter-spacing:.12em}.foot{font-size:10px;color:var(--color-text-subtle);margin-top:18px;border-top:1px solid rgba(143,161,231,.2);padding-top:12px}
+dialog{border:1px solid var(--color-accent-primary);border-radius:var(--radius-lg);padding:20px;width:min(460px,calc(100% - 24px));background:linear-gradient(145deg,var(--color-bg-tertiary),var(--color-bg-secondary));color:#fff;box-shadow:var(--shadow-lg)}dialog::backdrop{background:rgba(5,7,18,.78);backdrop-filter:blur(3px)}dialog h3{text-transform:uppercase;letter-spacing:.14em;font-size:18px}.modalgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.panel:first-child{order:1}.panel:last-child{order:2}}
+@media(max-width:768px){.app{padding:0 12px 24px}header{margin:0 -12px 18px;padding:13px 14px;align-items:flex-start;flex-wrap:wrap}.brand h1{font-size:17px;letter-spacing:.18em}header>div:last-child{display:flex;gap:5px;flex-wrap:wrap}header button{margin:0;padding:8px 9px;font-size:9px}.intro{align-items:flex-start;flex-direction:column}.intro h2{font-size:21px;letter-spacing:.14em}.layout{grid-template-columns:1fr}.body{padding:14px}}
+@media(max-width:440px){.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.item{grid-template-columns:59px 4px minmax(0,1fr);gap:8px}.itemtop{display:block}.kind{display:block;margin-top:5px}.schedhead{align-items:flex-start}.schedhead select{width:100%}.brand small{font-size:9px}.mark{padding:7px}.modalgrid{grid-template-columns:1fr}.modalgrid .field[style*="grid-column"]{grid-column:auto}}
+</style></head>
+<body><div class="app">
+<header><div class="brand"><div class="mark">BLU</div><div><h1>BLUpoint</h1><small>Travel coordination</small></div></div><div><button id="icsExport">Export calendar (.ics)</button> <button id="export">Export backup</button> <button id="reset">Reset</button></div></header>
+<main><div class="intro"><div><h2>Travel planner</h2><p>Enter your trip once. BLUpoint builds the schedule around it.</p></div><span class="pill">PERSONAL PROTOTYPE</span></div>
+<div class="layout">
+<section class="panel"><div class="head">Trip details <span style="font-size:10px;color:#718096">Saved on this device</span></div><div class="body">
+<div class="notice">This prototype saves data in this browser. Flight and route APIs are not connected yet; enter verified flight times and estimated drive durations manually.</div>
+<div class="field" style="margin-bottom:12px"><label>Active trip</label><select id="tripSelect"></select></div>
+<div class="tabs"><button class="active" data-tab="trip">Trip</button><button data-tab="flight">Flight</button><button data-tab="event">Event</button></div>
+<form id="tripForm" class="formgrid">
+<div class="field full"><label>Trip name</label><input id="tripName" required placeholder="Las Vegas Work Trip"></div>
+<div class="field"><label>Destination</label><input id="tripDest" placeholder="City, State"></div><div class="field"><label>Hotel / main address</label><input id="tripHotel" placeholder="Hotel or address"></div>
+<div class="field"><label>Start date</label><input id="tripStart" type="date"></div><div class="field"><label>End date</label><input id="tripEnd" type="date"></div>
+<div class="field full"><label>Notes</label><input id="tripNotes" placeholder="Optional"></div><div class="field full"><button class="btn primary">Save trip</button></div></form>
+<form id="flightForm" class="formgrid hidden">
+<div class="field"><label>Traveler</label><input id="traveler" placeholder="Your name"></div><div class="field"><label>Airline</label><input id="airline" placeholder="Delta"></div>
+<div class="field"><label>Flight number</label><input id="flightNo" required placeholder="DL 777"></div><div class="field"><label>Flight type</label><select id="flightType"><option>Domestic</option><option>International</option></select></div>
+<div class="field"><label>From airport</label><input id="origin" required placeholder="ATL"></div><div class="field"><label>To airport</label><input id="destAirport" required placeholder="LAS"></div>
+<div class="field"><label>Departure (local)</label><input id="departure" type="datetime-local" required></div><div class="field"><label>Arrival (local)</label><input id="arrival" type="datetime-local" required></div>
+<div class="field"><label>Airport arrival buffer (min)</label><input id="buffer" type="number" min="0" value="120"></div><div class="field"><label>Drive to airport (min)</label><input id="drive" type="number" min="0" value="0"></div>
+<div class="field"><label>Bag drop (min)</label><input id="bagDrop" type="number" min="0" value="30"></div><div class="field"><label>Security (min)</label><input id="security" type="number" min="0" value="30"></div>
+<div class="field"><label>Boarding (min)</label><input id="boarding" type="number" min="0" value="30"></div><div class="field"><label>Deplaning (min)</label><input id="deplane" type="number" min="0" value="20"></div>
+<div class="field"><label>Baggage claim (min)</label><input id="claim" type="number" min="0" value="30"></div><div class="field"><label>Transfer after arrival (min)</label><input id="ground" type="number" min="0" value="0"></div>
+<div class="field full"><label class="check"><input id="checked" type="checkbox"> Checking a bag</label></div>
+<div class="field full"><label>Arrival destination / address</label><input id="arrivalAddress" placeholder="Hotel or meeting location"></div>
+<div class="field full"><label>Terminal, gate, seat, notes</label><input id="flightNotes" placeholder="Optional"></div>
+<div class="field full"><button class="btn primary">Add flight & generate suggested blocks</button></div></form>
+<form id="eventForm" class="formgrid hidden">
+<div class="field full"><label>Event name</label><input id="eventName" required placeholder="Rental car return, meeting, dinner..."></div>
+<div class="field"><label>Type</label><select id="eventType"><option>Meeting</option><option>Hotel check-in</option><option>Hotel checkout</option><option>Rental car pickup</option><option>Rental car return</option><option>Meal</option><option>Conference</option><option>Activity</option><option>Other</option></select></div>
+<div class="field"><label>Location</label><input id="eventLocation" placeholder="Address or venue"></div><div class="field"><label>Start (local)</label><input id="eventStart" type="datetime-local" required></div><div class="field"><label>End (local)</label><input id="eventEnd" type="datetime-local" required></div>
+<div class="field"><label>Travel before (min)</label><input id="eventTravel" type="number" min="0" value="0"></div><div class="field"><label>Fuel top-off (min)</label><input id="fuel" type="number" min="0" value="20"></div>
+<div class="field full"><label class="check"><input id="returnFull" type="checkbox"> Rental car returned with full tank</label></div><div class="field full"><label>Notes</label><input id="eventNotes" placeholder="Optional"></div><div class="field full"><button class="btn primary">Add hard event</button></div></form>
+</div></section>
+<section class="panel"><div class="head schedhead"><h3>Travel-day schedule</h3><select id="dateFilter"><option value="all">All trip dates</option></select></div><div class="body">
+<div id="summary" class="tripstrip"></div><div class="legend"><span><i class="sw hard"></i>Hard event</span><span><i class="sw suggested"></i>Suggested block</span><span><i class="sw warning"></i>Warning</span></div><div id="timeline"></div>
+<div class="foot">Times are entered and displayed in each location's local time. Time-zone conversion, live traffic, and live flight status are not connected yet.</div></div></section>
+</div></main></div>
+<dialog id="editDialog"><form id="editForm"><h3>Edit suggested block</h3><input type="hidden" id="editId"><div class="modalgrid">
+<div class="field" style="grid-column:1/-1"><label>Block name</label><input id="editTitle" required></div><div class="field"><label>Start</label><input id="editStart" type="datetime-local" required></div><div class="field"><label>End</label><input id="editEnd" type="datetime-local" required></div><div class="field" style="grid-column:1/-1"><label>Location / note</label><input id="editNote"></div></div><div class="modalactions"><button type="button" class="btn secondary" onclick="editDialog.close()">Cancel</button><button class="btn primary">Save changes</button></div></form></dialog>
+<script>
+const $=id=>document.getElementById(id),uid=()=>Math.random().toString(36).slice(2,10),n=id=>Math.max(0,+$(id).value||0),v=id=>$(id).value;
+const blank=()=>({trips:[],flights:[],events:[],dismissed:[],overrides:{}});
+let db;try{db=JSON.parse(localStorage.getItem('blupoint_v1'))||blank()}catch(e){db=blank()}
+let active=db.trips[0]?.id||null,tab='trip';
+const save=()=>localStorage.setItem('blupoint_v1',JSON.stringify(db)),trip=()=>db.trips.find(t=>t.id===active)||db.trips[0]||null;
+const dt=s=>new Date(s),plus=(d,m)=>new Date(d.getTime()+m*60000),diff=(a,b)=>Math.round((b-a)/60000);
+const inputDate=d=>{let x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,16)};
+const tm=d=>new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'}).format(d),day=d=>new Intl.DateTimeFormat(undefined,{weekday:'long',month:'short',day:'numeric'}).format(d);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function switchTab(x){tab=x;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===x));['trip','flight','event'].forEach(k=>$(k+'Form').classList.toggle('hidden',k!==x))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+function render(){
+let t=trip();$('tripSelect').innerHTML=db.trips.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')||'<option value="">Create a trip</option>';if(t){active=t.id;$('tripSelect').value=t.id;$('tripName').value=t.name;$('tripDest').value=t.dest||'';$('tripHotel').value=t.hotel||'';$('tripStart').value=t.start||'';$('tripEnd').value=t.end||'';$('tripNotes').value=t.notes||'';$('summary').innerHTML=`<span class="chip"><b>${esc(t.name)}</b></span><span class="chip">${esc(t.dest||'Destination not set')}</span>${t.hotel?`<span class="chip">${esc(t.hotel)}</span>`:''}`}else $('summary').innerHTML='';
+let hard=[],suggest=[];
+if(t){
+db.flights.filter(f=>f.trip===t.id).forEach(f=>{
+let dep=dt(f.dep),arr=dt(f.arr),airport=plus(dep,-f.buffer),driveStart=plus(airport,-f.drive),bagEnd=plus(airport,f.bag),secEnd=plus(bagEnd,f.sec),board=plus(dep,-f.board);
+hard.push({id:f.id,title:`Flight ${f.no} · ${f.from} → ${f.to}`,start:dep,end:arr,note:[f.airline,f.traveler,f.notes].filter(Boolean).join(' · '),kind:'hard'});
+const add=(key,title,s,e,note)=>{if(e>s&&!db.dismissed.includes(key)){let o=db.overrides[key];suggest.push({id:key,title:o?.title||title,start:o?.start?dt(o.start):s,end:o?.end?dt(o.end):e,note:o?.note||note,kind:'suggested'})}};
+if(f.drive)add(f.id+'d','Travel to '+f.from+' airport',driveStart,airport,`${f.drive} min estimated drive`);
+if(f.bag)add(f.id+'b','Checked-bag drop',airport,bagEnd,'Suggested allowance');
+if(f.sec)add(f.id+'s','Security screening',bagEnd,secEnd,'Suggested allowance');
+if(board>secEnd)add(f.id+'w','Gate / airport buffer',secEnd,board,'Flexible time before boarding');
+add(f.id+'o','Boarding · '+f.no,board,dep,`${f.board} min before departure`);
+add(f.id+'p','Deplaning · '+f.no,arr,plus(arr,f.deplane),`${f.deplane} min after arrival`);
+if(f.claim)add(f.id+'c','Baggage claim',plus(arr,f.deplane),plus(arr,f.deplane+f.claim),'Checked baggage');
+if(f.ground)add(f.id+'g','Ground transfer after arrival',plus(arr,f.deplane+f.claim),plus(arr,f.deplane+f.claim+f.ground),f.address||'Transfer to destination');
+});
+db.events.filter(e=>e.trip===t.id).forEach(e=>{
+hard.push({id:e.id,title:e.name,start:dt(e.start),end:dt(e.end),note:[e.type,e.location,e.notes].filter(Boolean).join(' · '),kind:'hard'});
+if(e.travel){let end=dt(e.start),s=plus(end,-e.travel),key=e.id+'t';if(!db.dismissed.includes(key)){let o=db.overrides[key];suggest.push({id:key,title:o?.title||'Travel to '+e.name,start:o?.start?dt(o.start):s,end:o?.end?dt(o.end):end,note:o?.note||e.location||'Estimated travel',kind:'suggested'})}}
+if(e.type==='Rental car return'&&e.full){let end=dt(e.start),s=plus(end,-e.fuel-30),ee=plus(end,-30),key=e.id+'f';if(!db.dismissed.includes(key)){let o=db.overrides[key];suggest.push({id:key,title:o?.title||'Fuel top-off before rental return',start:o?.start?dt(o.start):s,end:o?.end?dt(o.end):ee,note:o?.note||'Refuel before returning the vehicle',kind:'suggested'})}}
+});
+}
+let warnings=[];for(let i=0;i<hard.length;i++)for(let j=i+1;j<hard.length;j++)if(hard[i].start<hard[j].end&&hard[j].start<hard[i].end)warnings.push({id:'w'+i+j,title:'Hard-event overlap',start:new Date(Math.max(hard[i].start,hard[j].start)),end:new Date(Math.min(hard[i].end,hard[j].end)),note:hard[i].title+' overlaps '+hard[j].title,kind:'warning'});
+let items=[...hard,...suggest,...warnings].sort((a,b)=>a.start-b.start),dates=[...new Set(items.map(x=>x.start.toISOString().slice(0,10)))].sort(),filter=$('dateFilter').value;
+$('dateFilter').innerHTML='<option value="all">All trip dates</option>'+dates.map(d=>`<option value="${d}">${day(new Date(d+'T12:00:00'))}</option>`).join('');$('dateFilter').value=dates.includes(filter)?filter:'all';filter=$('dateFilter').value;if(filter!=='all')items=items.filter(x=>x.start.toISOString().slice(0,10)===filter);
+if(!t){$('timeline').innerHTML='<div class="empty"><b>No trip yet</b>Create a trip to start building your schedule.</div>';return}
+if(!items.length){$('timeline').innerHTML='<div class="empty"><b>Your schedule is empty</b>Add a flight or hard event. Suggested blocks appear automatically.</div>';return}
+let groups={};items.forEach(x=>(groups[x.start.toISOString().slice(0,10)]??=[]).push(x));
+$('timeline').innerHTML=Object.entries(groups).map(([d,arr])=>`<div class="day">${day(new Date(d+'T12:00:00'))}</div>`+arr.map(x=>`<div class="item ${x.kind}"><div class="time">${tm(x.start)}<br><span style="font-weight:400">${tm(x.end)}</span></div><div class="bar"></div><div class="card"><div class="itemtop"><div><div class="title">${esc(x.title)}</div><div class="meta">${esc(x.note||'')}${x.kind==='hard'?'':` · ${diff(x.start,x.end)} min`}</div></div><span class="kind">${x.kind==='hard'?'Hard event':x.kind==='warning'?'Warning':'Suggested'}</span></div>${x.kind==='suggested'?`<div class="actions"><button class="btn secondary small" onclick="editBlock('${x.id}')">Edit</button><button class="btn secondary small" onclick="dismissBlock('${x.id}')">Dismiss</button></div>`:''}</div></div>`).join('')).join('');
+}
+$('tripSelect').onchange=e=>{active=e.target.value;render()};
+$('tripForm').onsubmit=e=>{e.preventDefault();let t=trip(),obj={id:t?.id||uid(),name:v('tripName').trim(),dest:v('tripDest'),hotel:v('tripHotel'),start:v('tripStart'),end:v('tripEnd'),notes:v('tripNotes')};if(t)Object.assign(t,obj);else db.trips.push(obj);active=obj.id;save();render()};
+$('flightType').onchange=()=>{$('buffer').value=v('flightType')==='International'?180:120};
+$('flightForm').onsubmit=e=>{e.preventDefault();let t=trip();if(!t){alert('Save a trip first.');return}let dep=dt(v('departure')),arr=dt(v('arrival'));if(arr<=dep){alert('Arrival must be after departure.');return}let bag=$('checked').checked;db.flights.push({id:uid(),trip:t.id,traveler:v('traveler'),airline:v('airline'),no:v('flightNo').toUpperCase(),from:v('origin').toUpperCase(),to:v('destAirport').toUpperCase(),dep:v('departure'),arr:v('arrival'),buffer:n('buffer'),drive:n('drive'),bag:bag?n('bagDrop'):0,sec:n('security'),board:n('boarding'),deplane:n('deplane'),claim:bag?n('claim'):0,ground:n('ground'),address:v('arrivalAddress'),notes:v('flightNotes')});save();e.target.reset();$('buffer').value=120;$('bagDrop').value=30;$('security').value=30;$('boarding').value=30;$('deplane').value=20;$('claim').value=30;$('ground').value=0;render();alert('Flight added and suggested blocks generated.')};
+$('eventForm').onsubmit=e=>{e.preventDefault();let t=trip();if(!t){alert('Save a trip first.');return}if(dt(v('eventEnd'))<=dt(v('eventStart'))){alert('End must be after start.');return}db.events.push({id:uid(),trip:t.id,name:v('eventName'),type:v('eventType'),location:v('eventLocation'),start:v('eventStart'),end:v('eventEnd'),travel:n('eventTravel'),fuel:n('fuel'),full:$('returnFull').checked,notes:v('eventNotes')});save();e.target.reset();$('fuel').value=20;render();alert('Hard event added.')};
+$('dateFilter').onchange=render;
+window.dismissBlock=id=>{if(confirm('Dismiss this suggested block? The underlying flight or event remains.')){db.dismissed.push(id);save();render()}};
+window.editBlock=id=>{let items=[]; // find current suggestion through rendered schedule data
+let t=trip();if(!t)return;let node=[...document.querySelectorAll('.item.suggested')].find(el=>el.querySelector('button[onclick*="'+id+'"]'));if(!node)return;
+let title=node.querySelector('.title').textContent,meta=node.querySelector('.meta').textContent;
+let [startText,endText]=node.querySelector('.time').innerText.split('\n');
+let all=[...db.flights.filter(f=>f.trip===t.id).map(f=>({id:f.id,dep:f.dep,arr:f.arr,buffer:f.buffer,drive:f.drive,bag:f.bag,sec:f.sec,board:f.board,deplane:f.deplane,claim:f.claim,ground:f.ground,address:f.address})),...db.events.filter(e=>e.trip===t.id)];
+// Reconstruct current generated interval from its schedule card and source; retain exact date using the displayed item's backing object.
+let source=null, s=null,en=null;
+for(const f of db.flights.filter(f=>f.trip===t.id)){let dep=dt(f.dep),arr=dt(f.arr),airport=plus(dep,-f.buffer),bagEnd=plus(airport,f.bag),secEnd=plus(bagEnd,f.sec),board=plus(dep,-f.board);
+let candidates=[[f.id+'d',plus(airport,-f.drive),airport],[f.id+'b',airport,bagEnd],[f.id+'s',bagEnd,secEnd],[f.id+'w',secEnd,board],[f.id+'o',board,dep],[f.id+'p',arr,plus(arr,f.deplane)],[f.id+'c',plus(arr,f.deplane),plus(arr,f.deplane+f.claim)],[f.id+'g',plus(arr,f.deplane+f.claim),plus(arr,f.deplane+f.claim+f.ground)]];
+let c=candidates.find(z=>z[0]===id);if(c){source=c;s=c[1];en=c[2]}}
+for(const ev of db.events.filter(e=>e.trip===t.id)){if(id===ev.id+'t'){source=[id,plus(dt(ev.start),-ev.travel),dt(ev.start)];s=source[1];en=source[2]}if(id===ev.id+'f'){source=[id,plus(dt(ev.start),-ev.fuel-30),plus(dt(ev.start),-30)];s=source[1];en=source[2]}}
+let ov=db.overrides[id];s=ov?.start?dt(ov.start):s;en=ov?.end?dt(ov.end):en;if(!s||!en)return;
+$('editId').value=id;$('editTitle').value=ov?.title||title;$('editStart').value=inputDate(s);$('editEnd').value=inputDate(en);$('editNote').value=ov?.note||meta;$('editDialog').showModal()};
+$('editForm').onsubmit=e=>{e.preventDefault();let s=dt(v('editStart')),en=dt(v('editEnd'));if(en<=s){alert('End must be after start.');return}db.overrides[v('editId')]={title:v('editTitle'),start:s.toISOString(),end:en.toISOString(),note:v('editNote')};save();$('editDialog').close();render()};
+
+function icsEscape(s){return String(s??'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}
+function icsLocal(value){
+  // Keep the entered wall-clock time as a floating local time. The current prototype
+  // does not collect an IANA time zone for each airport/location.
+  let d=dt(value);
+  return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00';
+}
+function icsUtcNow(){return new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}
+function foldIcsLine(line){
+  // RFC 5545 lines are folded at 75 UTF-8 octets; this simple fold keeps
+  // ordinary BLUpoint titles/addresses intact in typical use.
+  let out='',count=0;
+  for(const ch of line){const bytes=new TextEncoder().encode(ch).length;if(count+bytes>73){out+='\r\n ';count=1}out+=ch;count+=bytes}
+  return out;
+}
+$('icsExport').onclick=()=>{
+  const t=trip();if(!t){alert('Create a trip before exporting.');return}
+  const events=[];
+  const add=(title,start,end,location='',description='')=>{
+    if(!start||!end||dt(end)<=dt(start))return;
+    events.push({title,start,end,location,description});
+  };
+  db.flights.filter(f=>f.trip===t.id).forEach(f=>{
+    const dep=dt(f.dep),arr=dt(f.arr),airport=plus(dep,-f.buffer),driveStart=plus(airport,-f.drive),
+      bagEnd=plus(airport,f.bag),secEnd=plus(bagEnd,f.sec),board=plus(dep,-f.board);
+    const flightLoc=[f.from,f.to].filter(Boolean).join(' → ');
+    add(`Flight ${f.no} · ${f.from} → ${f.to}`,f.dep,f.arr,f.to,
+      [f.airline,f.traveler,f.notes,`Route: ${flightLoc}`].filter(Boolean).join(' | '));
+    const sug=(key,title,start,end,loc,note)=>{
+      if(db.dismissed.includes(key))return;
+      const o=db.overrides[key];
+      add(o?.title||title,o?.start||start.toISOString(),o?.end||end.toISOString(),
+          o?.note||loc,[note,`Suggested block for ${f.no}`].filter(Boolean).join(' | '));
+    };
+    if(f.drive)sug(f.id+'d','Travel to '+f.from+' airport',driveStart,airport,f.from+' airport',`${f.drive} min estimated drive`);
+    if(f.bag)sug(f.id+'b','Checked-bag drop',airport,bagEnd,f.from+' airport','Suggested allowance');
+    if(f.sec)sug(f.id+'s','Security screening',bagEnd,secEnd,f.from+' airport','Suggested allowance');
+    if(board>secEnd)sug(f.id+'w','Gate / airport buffer',secEnd,board,f.from+' airport','Flexible time before boarding');
+    sug(f.id+'o','Boarding · '+f.no,board,dep,f.from+' airport',`${f.board} min before departure`);
+    sug(f.id+'p','Deplaning · '+f.no,arr,plus(arr,f.deplane),f.to+' airport',`${f.deplane} min after arrival`);
+    if(f.claim)sug(f.id+'c','Baggage claim',plus(arr,f.deplane),plus(arr,f.deplane+f.claim),f.to+' airport','Checked baggage');
+    if(f.ground)sug(f.id+'g','Ground transfer after arrival',plus(arr,f.deplane+f.claim),plus(arr,f.deplane+f.claim+f.ground),f.address||f.to+' airport',f.address||'Transfer to destination');
+  });
+  db.events.filter(e=>e.trip===t.id).forEach(e=>{
+    const loc=e.location||((e.type==='Hotel check-in'||e.type==='Hotel checkout')?t.hotel:'');
+    add(e.name,e.start,e.end,loc,[e.type,e.notes].filter(Boolean).join(' | '));
+    if(e.travel&&!db.dismissed.includes(e.id+'t')){
+      const start=plus(dt(e.start),-e.travel),end=dt(e.start),o=db.overrides[e.id+'t'];
+      add(o?.title||'Travel to '+e.name,o?.start||start.toISOString(),o?.end||end.toISOString(),
+        o?.note||loc,`${e.travel} min estimated travel`);
+    }
+    if(e.type==='Rental car return'&&e.full&&!db.dismissed.includes(e.id+'f')){
+      const start=plus(dt(e.start),-e.fuel-30),end=plus(dt(e.start),-30),o=db.overrides[e.id+'f'];
+      add(o?.title||'Fuel top-off before rental return',o?.start||start.toISOString(),o?.end||end.toISOString(),
+        o?.note||loc,'Refuel before returning the vehicle');
+    }
+  });
+  if(!events.length){alert('There are no schedule events to export.');return}
+  events.sort((a,b)=>dt(a.start)-dt(b.start));
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BLUpoint//Travel Planner//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  events.forEach((ev,i)=>{
+    lines.push('BEGIN:VEVENT','UID:'+t.id+'-'+i+'@blupoint','DTSTAMP:'+icsUtcNow(),
+      'DTSTART:'+icsLocal(ev.start),'DTEND:'+icsLocal(ev.end),
+      'SUMMARY:'+icsEscape(ev.title));
+    if(ev.location)lines.push('LOCATION:'+icsEscape(ev.location));
+    if(ev.description)lines.push('DESCRIPTION:'+icsEscape(ev.description));
+    lines.push('END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  const content=lines.map(foldIcsLine).join('\r\n')+'\r\n';
+  const blob=new Blob([content],{type:'text/calendar;charset=utf-8'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=(t.name||'blupoint-trip').replace(/[^a-z0-9-_]+/gi,'_')+'.ics';
+  a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+
+$('export').onclick=()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=url;a.download='blupoint-backup.json';a.click();URL.revokeObjectURL(url)};
+$('reset').onclick=()=>{if(confirm('Clear BLUpoint data saved in this browser? Export a backup first if needed.')){db=blank();active=null;save();render()}};
+render();switchTab('trip');
+</script></body></html>
