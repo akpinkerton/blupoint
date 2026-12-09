@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101325">
+<title>BLUpoint | Travel Planner</title>
+<style>
+:root{--bg:#101325;--panel:#1a1f3a;--panel2:#2a3154;--text:#fff;--muted:#aebaec;--subtle:#8b91a8;--blue:#4E67C8;--blue2:#8fa1e7;--green:#92D050;--yellow:#FFC000;--red:#FF5555;--gray:#777d8e;--radius:10px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#2a3154 0%,var(--bg) 58%);color:var(--text);font:16px/1.5 "Bahnschrift SemiBold","Segoe UI",Arial,sans-serif;min-height:100vh}.app{max-width:1400px;margin:auto;padding:0 18px 32px}
+header{position:sticky;top:0;z-index:5;margin:0 -18px 20px;padding:14px 20px;background:rgba(16,19,37,.96);border-bottom:2px solid var(--blue);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{display:flex;gap:11px;align-items:center}.mark{border:1px solid var(--blue2);color:var(--blue2);border-radius:8px;padding:7px 10px;font-weight:700;letter-spacing:.12em}.brand h1{font-size:20px;margin:0;letter-spacing:.22em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+button,input,select{font:inherit}button{cursor:pointer}.btn,header button{border:1px solid var(--blue);border-radius:8px;padding:9px 12px;background:transparent;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.btn.primary{background:var(--blue)}.btn.secondary{border-color:#6877b6;color:var(--muted)}.btn.small{padding:5px 8px;font-size:10px}button:hover{filter:brightness(1.18)}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}.intro h2{margin:0;font-size:23px;letter-spacing:.16em;text-transform:uppercase}.intro p{margin:4px 0 0;color:var(--muted);font-size:13px}.pill{font-size:10px;color:var(--blue2);border:1px solid var(--blue);border-radius:5px;padding:5px 9px;letter-spacing:.12em}
+.layout{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:15px;align-items:start}.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--blue);border-radius:12px;overflow:hidden;min-width:0;box-shadow:0 4px 12px #0005}.head{padding:13px 16px;border-bottom:1px solid #8fa1e744;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px}.body{padding:15px}.notice{background:#4e67c822;border:1px solid #8fa1e766;border-radius:8px;padding:10px 11px;color:var(--muted);font-size:11px;margin-bottom:13px}
+.tabs{display:flex;gap:4px;padding:4px;margin-bottom:14px;background:#0004;border:1px solid #4e67c855;border-radius:8px}.tabs button{flex:1;border:0;border-radius:5px;background:transparent;color:var(--muted);padding:9px 3px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.tabs button.active{background:var(--blue);color:white}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{min-width:0}.field.full{grid-column:1/-1}label{display:block;margin-bottom:4px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}.field input,.field select{width:100%;min-height:42px;padding:9px 10px;background:#ffffff0c;border:1px solid var(--blue);border-radius:8px;color:#fff;font-size:14px;min-width:0}.field input::placeholder{color:#8992b1}.field select option{background:var(--panel);color:white}.field input:focus,.field select:focus{outline:2px solid #8fa1e755;border-color:var(--blue2)}.inline{display:flex;gap:7px}.inline input{flex:1;min-width:0}.inline .btn{white-space:nowrap;padding:7px 9px}.checkrow{display:flex;align-items:center;gap:10px;min-height:42px;color:var(--muted);font-size:13px}.checkrow input{width:21px;height:21px;accent-color:var(--blue);flex:0 0 auto}.hidden{display:none!important}
+.tripstrip{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.chip{border:1px solid #8fa1e755;background:#ffffff0b;border-radius:5px;padding:6px 9px;color:var(--muted);font-size:11px}.chip b{color:#fff}
+.schedhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.schedhead h3{margin:0;font-size:15px;letter-spacing:.13em;text-transform:uppercase}.schedhead select{background:#1a1f3a;color:white;border:1px solid var(--blue);border-radius:7px;padding:7px;font-size:12px}.legend{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0;color:var(--muted);font-size:10px}.legend span{display:flex;align-items:center;gap:5px}.swatch{width:9px;height:9px;border-radius:2px}.sw-hard{background:var(--blue)}.sw-suggested{background:#777d8e}
+.day{margin:19px 0 9px;padding-bottom:5px;border-bottom:1px solid #4e67c855;color:var(--blue2);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}.item{display:grid;grid-template-columns:72px 4px minmax(0,1fr);gap:9px;margin-bottom:9px}.time{text-align:right;padding-top:8px;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}.bar{border-radius:3px;background:#777d8e;min-height:48px}.card{border:1px solid #8fa1e744;border-left:4px solid var(--blue);border-radius:8px;padding:9px 11px;background:#4e67c817;min-width:0}.item.suggested .bar{background:#777d8e}.item.suggested .card{border-color:#777d8e66;border-left-color:#777d8e;background:#777d8e16}.itemtop{display:flex;justify-content:space-between;gap:8px}.title{font-size:13px;font-weight:700;overflow-wrap:anywhere}.kind{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;white-space:nowrap}.meta{font-size:11px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}.traveler-tag{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:4px;font-size:9px;font-weight:700;letter-spacing:.05em;color:#101325}.actions{display:flex;gap:6px;margin-top:8px}.empty{text-align:center;padding:35px 12px;color:var(--muted);border:1px dashed #8fa1e755;border-radius:8px}.empty b{display:block;color:#fff;text-transform:uppercase;letter-spacing:.1em}.foot{margin-top:16px;padding-top:10px;border-top:1px solid #8fa1e733;color:var(--subtle);font-size:10px}
+.section-title{grid-column:1/-1;color:var(--blue2);font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;border-bottom:1px solid #8fa1e733;padding:5px 0 4px;margin-top:4px}
+dialog{width:min(460px,calc(100% - 24px));background:linear-gradient(145deg,var(--panel2),var(--panel));color:#fff;border:1px solid var(--blue);border-radius:12px;padding:18px}dialog::backdrop{background:#050712cc}.modalgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}@media(max-width:520px){.app{padding:0 10px 24px}header{margin:0 -10px 16px;padding:12px}.brand h1{font-size:17px}.intro{align-items:flex-start;flex-direction:column}.formgrid{grid-template-columns:1fr}.field.full,.section-title{grid-column:auto}.item{grid-template-columns:57px 4px minmax(0,1fr);gap:7px}.itemtop{display:block}.kind{display:block;margin-top:4px}.inline{flex-wrap:wrap}.inline .btn{width:100%}.modalgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="app">
+<header><div class="brand"><div class="mark">BLU</div><div><h1>BLUpoint</h1><small>Travel coordination</small></div></div><div><button id="icsExport">Export calendar (.ics)</button> <button id="export">Export backup</button> <button id="reset">Reset</button></div></header>
+<main><div class="intro"><div><h2>Travel planner</h2><p>Enter your trip once. BLUpoint builds the schedule around it.</p></div><span class="pill">PERSONAL PROTOTYPE</span></div>
+<div class="layout">
+<section class="panel"><div class="head">Trip workspace <span id="saveStatus">Saved on this device</span></div><div class="body">
+<div class="notice">Prototype data is stored in this browser only. Flight lookup, Google Places autocomplete, and drive-time estimates are not connected yet.</div>
+<div class="field" style="margin-bottom:12px"><label>Active trip</label><select id="tripSelect"></select></div>
+<div class="tabs"><button class="active" data-tab="trip">Trip</button><button data-tab="travel">Travel</button><button data-tab="event">Event</button><button data-tab="settings">Settings</button></div>
+<form id="tripForm" class="formgrid">
+<div class="field full"><label>Trip name</label><input id="tripName" required placeholder="Las Vegas Work Trip"></div>
+<div class="field"><label>Destination</label><input id="tripDest" placeholder="City, State"></div>
+<div class="field"><label>Start date</label><input id="tripStart" type="date"></div>
+<div class="field"><label>End date</label><input id="tripEnd" type="date"></div>
+<div class="section-title">Starting point</div>
+<div class="field full"><label>Home / point of departure</label><div class="inline"><input id="homeAddress" placeholder="Home address or starting location"><button class="btn secondary" type="button" onclick="googleSearch('homeAddress')">Search Google</button></div></div>
+<div class="section-title">Hotel</div>
+<div class="field full"><label>Hotel name</label><input id="hotelName" placeholder="Hotel name"></div>
+<div class="field full"><label>Hotel address</label><div class="inline"><input id="hotelAddress" placeholder="Hotel street address"><button class="btn secondary" type="button" onclick="googleSearch('hotelAddress')">Search Google</button></div></div>
+<div class="field full"><button class="btn primary">Save trip</button></div></form>
+<form id="travelForm" class="formgrid hidden">
+<div class="section-title">Whose travel are you entering?</div>
+<div class="field full"><div class="tabs" style="margin:0"><button type="button" id="selfChoice" class="active">Self</button><button type="button" id="otherChoice">Other</button></div></div>
+<div class="field full hidden" id="travelerNameWrap"><label>Traveler name</label><input id="travelerName" placeholder="Name of traveler"></div>
+<div class="section-title">Flight details</div>
+<div class="field"><label>Flight number</label><input id="flightNo" required placeholder="DL 777"></div>
+<div class="field"><label>From airport</label><input id="origin" required placeholder="ATL"></div>
+<div class="field"><label>To airport</label><input id="destAirport" required placeholder="LAS"></div>
+<div class="field"><label>Departure date</label><input id="depDate" type="date" required></div>
+<div class="field"><label>Departure time (local)</label><input id="depTime" type="time" required></div>
+<div class="field"><label>Arrival date</label><input id="arrDate" type="date" required></div>
+<div class="field"><label>Arrival time (local)</label><input id="arrTime" type="time" required></div>
+<div class="field full"><label class="checkrow"><input id="checkedBag" type="checkbox"> Checking a bag</label></div>
+<div class="field full"><div class="notice" style="margin:0">Bag drop defaults to 30 minutes when checked. Baggage claim is only added when checking a bag. Standard time allowances can be adjusted in Settings.</div></div>
+<div class="section-title">Rental car</div>
+<div class="field full"><label class="checkrow"><input id="hasRental" type="checkbox"> Rental car booked</label></div>
+<div id="rentalFields" class="formgrid full hidden">
+<div class="field"><label>Rental car company</label><input id="rentalCompany" placeholder="Rental company"></div>
+<div class="field"><label>Pickup date</label><input id="rentalDate" type="date"></div>
+<div class="field"><label>Pickup time</label><input id="rentalTime" type="time"></div>
+</div>
+<div class="field full"><button class="btn primary">Add flight and generate suggested blocks</button></div></form>
+<form id="eventForm" class="formgrid hidden">
+<div class="field full"><label>Event name</label><input id="eventName" required placeholder="Meeting, dinner, conference..."></div>
+<div class="field"><label>Type</label><select id="eventType"><option>Meeting</option><option>Hotel check-in</option><option>Hotel checkout</option><option>Rental car return</option><option>Meal</option><option>Conference</option><option>Activity</option><option>Other</option></select></div>
+<div class="field"><label>Location</label><div class="inline"><input id="eventLocation" placeholder="Address or venue"><button class="btn secondary" type="button" onclick="googleSearch('eventLocation')">Search Google</button></div></div>
+<div class="field"><label>Start date</label><input id="eventStartDate" type="date" required></div><div class="field"><label>Start time</label><input id="eventStartTime" type="time" required></div>
+<div class="field"><label>End date</label><input id="eventEndDate" type="date" required></div><div class="field"><label>End time</label><input id="eventEndTime" type="time" required></div>
+<div class="field"><label>Travel before event (minutes)</label><input id="eventTravel" type="number" min="0" value="0"></div>
+<div class="field full"><button class="btn primary">Add event</button></div></form>
+<form id="settingsForm" class="formgrid hidden">
+<div class="notice field full">These are the default suggested time fillers. Change them here rather than editing each new flight.</div>
+<div class="section-title">Before departure</div>
+<div class="field"><label>Checked-bag drop (minutes)</label><input id="setBagDrop" type="number" min="0"></div>
+<div class="field"><label>Security screening (minutes)</label><input id="setSecurity" type="number" min="0"></div>
+<div class="field"><label>Boarding begins before departure (minutes)</label><input id="setBoarding" type="number" min="0"></div>
+<div class="section-title">After arrival</div>
+<div class="field"><label>Deplaning (minutes)</label><input id="setDeplane" type="number" min="0"></div>
+<div class="field"><label>Baggage claim (minutes)</label><input id="setClaim" type="number" min="0"></div>
+<div class="field"><label>Rental pickup block (minutes)</label><input id="setRentalPickup" type="number" min="0"></div>
+<div class="section-title">Suggested blocks by traveler</div>
+<div class="field full"><label class="checkrow"><input id="setSelfDrive" type="checkbox"> Suggest drive-to-airport block for Self</label></div>
+<div class="field full"><label class="checkrow"><input id="setOtherDrive" type="checkbox"> Suggest drive-to-airport block for Other</label></div>
+<div class="field full"><label class="checkrow"><input id="setOtherAirport" type="checkbox"> Suggest airport preparation blocks for Other (bag drop, security, gate, boarding)</label></div>
+<div class="field full"><label class="checkrow"><input id="setOtherArrival" type="checkbox"> Suggest arrival blocks for Other (deplaning and baggage claim)</label></div>
+<div class="field full"><button class="btn primary">Save settings</button></div></form>
+</div></section>
+<section class="panel"><div class="head schedhead"><h3>Trip schedule</h3><select id="dateFilter"><option value="all">All trip dates</option></select></div><div class="body"><div id="summary" class="tripstrip"></div><div class="legend"><span><i class="swatch sw-hard"></i>Hard event / flight</span><span><i class="swatch sw-suggested"></i>Suggested block</span></div><div id="timeline"></div><div class="foot">Times are displayed as entered for the relevant location. Time-zone conversion, live flight lookup, Google Places autocomplete, and live drive times are not connected yet.</div></div></section>
+</div></main></div>
+<dialog id="editDialog"><form id="editForm"><h3>Edit suggested block</h3><input type="hidden" id="editId"><div class="modalgrid"><div class="field" style="grid-column:1/-1"><label>Block name</label><input id="editTitle" required></div><div class="field"><label>Start</label><input id="editStart" type="datetime-local" required></div><div class="field"><label>End</label><input id="editEnd" type="datetime-local" required></div><div class="field" style="grid-column:1/-1"><label>Location / note</label><input id="editNote"></div></div><div class="modalactions"><button type="button" class="btn secondary" onclick="editDialog.close()">Cancel</button><button class="btn primary">Save changes</button></div></form></dialog>
+<script>
+const $=id=>document.getElementById(id),uid=()=>Math.random().toString(36).slice(2,10),n=id=>Math.max(0,+$(id).value||0),v=id=>$(id).value;
+const defaults={bagDrop:30,security:30,boarding:30,deplane:20,claim:30,rentalPickup:30,selfDrive:true,otherDrive:false,otherAirport:false,otherArrival:false};
+const blank=()=>({trips:[],flights:[],events:[],dismissed:[],overrides:{},settings:{...defaults}});
+let db;try{db=JSON.parse(localStorage.getItem('blupoint_v1'))||blank()}catch(e){db=blank()}
+db.trips??=[];db.flights??=[];db.events??=[];db.dismissed??=[];db.overrides??={};db.settings={...defaults,...(db.settings||{})};
+let active=db.trips[0]?.id||null,tab='trip',flightOwner='self';
+const save=()=>{localStorage.setItem('blupoint_v1',JSON.stringify(db));$('saveStatus').textContent='Saved on this device'};
+const trip=()=>db.trips.find(t=>t.id===active)||db.trips[0]||null;
+const dt=s=>new Date(s),plus=(d,m)=>new Date(d.getTime()+m*60000),tm=d=>new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'}).format(d),day=d=>new Intl.DateTimeFormat(undefined,{weekday:'long',month:'short',day:'numeric'}).format(d);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inputDate=d=>{let x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,16)};
+const dateTime=(date,time)=>date+'T'+time;
+const travelerLabel=f=>f.owner==='self'?'Self':(f.traveler||'Other');
+const palette=['#8fa1e7','#92D050','#FFC000','#F28B82','#64C7C0','#C69AE8'];
+function colorFor(f){if(f.owner==='self')return palette[0];let key=(f.traveler||'Other').toLowerCase(),h=0;for(let i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))>>>0;return palette[1+(h%(palette.length-1))]}
+function switchTab(x){tab=x;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===x));['trip','travel','event','settings'].forEach(k=>$(k+'Form').classList.toggle('hidden',k!==x))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+window.googleSearch=id=>{let q=v(id).trim();let url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q||'');window.open(url,'_blank','noopener')};
+function setOwner(owner){flightOwner=owner;$('selfChoice').classList.toggle('active',owner==='self');$('otherChoice').classList.toggle('active',owner==='other');$('travelerNameWrap').classList.toggle('hidden',owner!=='other');$('travelerName').required=owner==='other'}
+$('selfChoice').onclick=()=>setOwner('self');$('otherChoice').onclick=()=>setOwner('other');
+$('checkedBag').onchange=()=>{$('checkedBag').dataset.touched='1'};
+$('hasRental').onchange=()=>{$('rentalFields').classList.toggle('hidden',!$('hasRental').checked);$('rentalCompany').required=$('hasRental').checked;$('rentalDate').required=$('hasRental').checked;$('rentalTime').required=$('hasRental').checked};
+function render(){
+let t=trip();$('tripSelect').innerHTML=db.trips.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')||'<option value="">Create a trip</option>';
+if(t){active=t.id;$('tripSelect').value=t.id;$('tripName').value=t.name;$('tripDest').value=t.dest||'';$('tripStart').value=t.start||'';$('tripEnd').value=t.end||'';$('homeAddress').value=t.homeAddress||'';$('hotelName').value=t.hotelName||'';$('hotelAddress').value=t.hotelAddress||t.hotel||'';$('summary').innerHTML=`<span class="chip"><b>${esc(t.name)}</b></span><span class="chip">${esc(t.dest||'Destination not set')}</span>${t.hotelName?`<span class="chip">${esc(t.hotelName)}</span>`:''}`}
+else $('summary').innerHTML='';
+let items=[];
+if(t){
+db.flights.filter(f=>f.trip===t.id).forEach(f=>{
+let dep=dt(f.dep),arr=dt(f.arr),bagStart=plus(dep,-(f.board+f.sec+(f.bag||0))),bagEnd=plus(bagStart,f.bag||0),secEnd=plus(bagEnd,f.sec),board=plus(dep,-f.board),owner=f.owner||'self',trav=travelerLabel(f),color=colorFor(f);
+items.push({id:f.id,title:`Flight ${f.no} · ${f.from} → ${f.to}`,start:dep,end:arr,note:trav,kind:'hard',color});
+const add=(key,title,s,e,note)=>{if(e>s&&!db.dismissed.includes(key)){let o=db.overrides[key];items.push({id:key,title:o?.title||title,start:o?.start?dt(o.start):s,end:o?.end?dt(o.end):e,note:o?.note||note,kind:'suggested',traveler:trav,color})}};
+const cfg=db.settings;
+if((owner==='self'&&cfg.selfDrive)||(owner==='other'&&cfg.otherDrive)){/* future drive-time API placeholder; no manual duration */ }
+if(owner==='self'||cfg.otherAirport){
+if(f.bag)add(f.id+'b','Checked-bag drop',bagStart,bagEnd,trav);
+if(f.sec)add(f.id+'s','Security screening',bagEnd,secEnd,trav);
+if(board>secEnd)add(f.id+'w','Gate / airport buffer',secEnd,board,trav);
+add(f.id+'o','Boarding · '+f.no,board,dep,trav);
+}else if(owner==='other'&&cfg.otherAirport){add(f.id+'o','Boarding · '+f.no,board,dep,trav)}
+if(owner==='self'||cfg.otherArrival){
+add(f.id+'p','Deplaning · '+f.no,arr,plus(arr,f.deplane),trav);
+if(f.claim)add(f.id+'c','Baggage claim',plus(arr,f.deplane),plus(arr,f.deplane+f.claim),trav);
+}
+if(f.rental?.date&&f.rental?.time){let rs=dt(dateTime(f.rental.date,f.rental.time)),re=plus(rs,cfg.rentalPickup);items.push({id:f.id+'r',title:'Pick up rental car'+(f.rental.company?' · '+f.rental.company:''),start:rs,end:re,note:trav,kind:'hard',color})}
+});
+db.events.filter(e=>e.trip===t.id).forEach(e=>{
+items.push({id:e.id,title:e.name,start:dt(e.start),end:dt(e.end),note:[e.type,e.location].filter(Boolean).join(' · '),kind:'hard',color:'#4E67C8'});
+if(e.travel){let end=dt(e.start),s=plus(end,-e.travel),key=e.id+'t';if(!db.dismissed.includes(key)){let o=db.overrides[key];items.push({id:key,title:o?.title||'Travel to '+e.name,start:o?.start?dt(o.start):s,end:o?.end?dt(o.end):end,note:o?.note||e.location||'Estimated travel',kind:'suggested'})}}
+});
+}
+items.sort((a,b)=>a.start-b.start);let dates=[...new Set(items.map(x=>x.start.toISOString().slice(0,10)))].sort(),filter=$('dateFilter').value;
+$('dateFilter').innerHTML='<option value="all">All trip dates</option>'+dates.map(d=>`<option value="${d}">${day(new Date(d+'T12:00:00'))}</option>`).join('');$('dateFilter').value=dates.includes(filter)?filter:'all';filter=$('dateFilter').value;if(filter!=='all')items=items.filter(x=>x.start.toISOString().slice(0,10)===filter);
+if(!t){$('timeline').innerHTML='<div class="empty"><b>No trip yet</b>Create a trip to start building your schedule.</div>';return}
+if(!items.length){$('timeline').innerHTML='<div class="empty"><b>Your schedule is empty</b>Add a flight or hard event. Suggested blocks appear automatically.</div>';return}
+let groups={};items.forEach(x=>(groups[x.start.toISOString().slice(0,10)]??=[]).push(x));
+$('timeline').innerHTML=Object.entries(groups).map(([d,arr])=>`<div class="day">${day(new Date(d+'T12:00:00'))}</div>`+arr.map(x=>`<div class="item ${x.kind}"><div class="time">${tm(x.start)}<br><span style="font-weight:400">${tm(x.end)}</span></div><div class="bar" style="${x.kind==='hard'?'background:'+x.color:''}"></div><div class="card" style="${x.kind==='hard'?'border-left-color:'+x.color:''}"><div class="itemtop"><div><div class="title">${esc(x.title)}${x.kind==='hard'&&x.traveler?`<span class="traveler-tag" style="background:${x.color}">${esc(x.traveler)}</span>`:''}</div><div class="meta">${esc(x.note||'')}${x.kind==='suggested'?` · ${Math.round((x.end-x.start)/60000)} min`:''}</div></div><span class="kind">${x.kind==='hard'?'Hard event':'Suggested'}</span></div>${x.kind==='suggested'?`<div class="actions"><button class="btn secondary small" onclick="editBlock('${x.id}')">Edit</button><button class="btn secondary small" onclick="dismissBlock('${x.id}')">Dismiss</button></div>`:''}</div></div>`).join('')).join('');
+}
+$('tripSelect').onchange=e=>{active=e.target.value;render()};
+$('tripForm').onsubmit=e=>{e.preventDefault();let t=trip(),obj={id:t?.id||uid(),name:v('tripName').trim(),dest:v('tripDest'),start:v('tripStart'),end:v('tripEnd'),homeAddress:v('homeAddress'),hotelName:v('hotelName'),hotelAddress:v('hotelAddress')};if(t)Object.assign(t,obj);else db.trips.push(obj);active=obj.id;save();render();alert('Trip saved.')};
+$('travelForm').onsubmit=e=>{e.preventDefault();let t=trip();if(!t){alert('Save a trip first.');return}if(flightOwner==='other'&&!v('travelerName').trim()){alert('Enter the traveler name.');return}
+let dep=dateTime(v('depDate'),v('depTime')),arr=dateTime(v('arrDate'),v('arrTime'));if(dt(arr)<=dt(dep)){alert('Arrival must be after departure.');return}
+let bag=$('checkedBag').checked,cfg=db.settings;let rental=null;if($('hasRental').checked){if(!v('rentalCompany').trim()||!v('rentalDate')||!v('rentalTime')){alert('Complete rental car company and pickup date/time.');return}rental={company:v('rentalCompany').trim(),date:v('rentalDate'),time:v('rentalTime')}}
+db.flights.push({id:uid(),trip:t.id,owner:flightOwner,traveler:flightOwner==='self'?'Self':v('travelerName').trim(),no:v('flightNo').toUpperCase().trim(),from:v('origin').toUpperCase().trim(),to:v('destAirport').toUpperCase().trim(),dep,arr,bag:bag?cfg.bagDrop:0,sec:cfg.security,board:cfg.boarding,deplane:cfg.deplane,claim:bag?cfg.claim:0,rental});
+save();e.target.reset();setOwner('self');$('rentalFields').classList.add('hidden');$('travelerName').required=false;render();alert('Flight added and schedule blocks generated.')};
+$('eventForm').onsubmit=e=>{e.preventDefault();let t=trip();if(!t){alert('Save a trip first.');return}let start=dateTime(v('eventStartDate'),v('eventStartTime')),end=dateTime(v('eventEndDate'),v('eventEndTime'));if(dt(end)<=dt(start)){alert('End must be after start.');return}db.events.push({id:uid(),trip:t.id,name:v('eventName'),type:v('eventType'),location:v('eventLocation'),start,end,travel:n('eventTravel')});save();e.target.reset();render();alert('Event added.')};
+$('settingsForm').onsubmit=e=>{e.preventDefault();db.settings={bagDrop:n('setBagDrop'),security:n('setSecurity'),boarding:n('setBoarding'),deplane:n('setDeplane'),claim:n('setClaim'),rentalPickup:n('setRentalPickup'),selfDrive:$('setSelfDrive').checked,otherDrive:$('setOtherDrive').checked,otherAirport:$('setOtherAirport').checked,otherArrival:$('setOtherArrival').checked};save();alert('Settings saved. New flights will use these defaults.')};
+function renderSettings(){let s=db.settings;Object.entries({setBagDrop:'bagDrop',setSecurity:'security',setBoarding:'boarding',setDeplane:'deplane',setClaim:'claim',setRentalPickup:'rentalPickup'}).forEach(([id,k])=>$(id).value=s[k]);$('setSelfDrive').checked=s.selfDrive;$('setOtherDrive').checked=s.otherDrive;$('setOtherAirport').checked=s.otherAirport;$('setOtherArrival').checked=s.otherArrival}
+$('dateFilter').onchange=render;
+window.dismissBlock=id=>{if(confirm('Dismiss this suggested block? The underlying flight remains.')){db.dismissed.push(id);save();render()}};
+window.editBlock=id=>{let t=trip(),f=db.flights.find(x=>id.startsWith(x.id));if(!t||!f)return;let dep=dt(f.dep),arr=dt(f.arr),bagStart=plus(dep,-(f.board+f.sec+(f.bag||0))),bagEnd=plus(bagStart,f.bag||0),secEnd=plus(bagEnd,f.sec),board=plus(dep,-f.board),map={[f.id+'b']:[bagStart,bagEnd],[f.id+'s']:[bagEnd,secEnd],[f.id+'w']:[secEnd,board],[f.id+'o']:[board,dep],[f.id+'p']:[arr,plus(arr,f.deplane)],[f.id+'c']:[plus(arr,f.deplane),plus(arr,f.deplane+f.claim)]};let range=map[id];if(!range)return;let node=[...document.querySelectorAll('.item.suggested')].find(el=>el.querySelector(`button[onclick*="${id}"]`));if(!node)return;$('editId').value=id;$('editTitle').value=node.querySelector('.title').textContent;$('editStart').value=inputDate(range[0]);$('editEnd').value=inputDate(range[1]);$('editNote').value=node.querySelector('.meta').textContent;$('editDialog').showModal()};
+$('editForm').onsubmit=e=>{e.preventDefault();let s=dt(v('editStart')),en=dt(v('editEnd'));if(en<=s){alert('End must be after start.');return}db.overrides[v('editId')]={title:v('editTitle'),start:s.toISOString(),end:en.toISOString(),note:v('editNote')};save();$('editDialog').close();render()};
+function icsEscape(s){return String(s??'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}
+function icsLocal(value){let d=dt(value);return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00'}
+$('icsExport').onclick=()=>{let t=trip();if(!t){alert('Create a trip before exporting.');return}let events=[];const add=(title,start,end,location='',description='')=>{if(start&&end&&dt(end)>dt(start))events.push({title,start,end,location,description})};
+db.flights.filter(f=>f.trip===t.id).forEach(f=>{add(`Flight ${f.no} · ${f.from} → ${f.to}`,f.dep,f.arr,[f.from,f.to].join(' → '),travelerLabel(f));let dep=dt(f.dep),arr=dt(f.arr),bagStart=plus(dep,-(f.board+f.sec+(f.bag||0))),bagEnd=plus(bagStart,f.bag||0),secEnd=plus(bagEnd,f.sec),board=plus(dep,-f.board),trav=travelerLabel(f);
+const sug=(key,title,s,e)=>{if(!db.dismissed.includes(key)){let o=db.overrides[key];add(o?.title||title,o?.start||s.toISOString(),o?.end||e.toISOString(),f.from+' / '+f.to,trav)}};
+if(f.owner==='self'||db.settings.otherAirport){if(f.bag)sug(f.id+'b','Checked-bag drop',bagStart,bagEnd);if(f.sec)sug(f.id+'s','Security screening',bagEnd,secEnd);if(board>secEnd)sug(f.id+'w','Gate / airport buffer',secEnd,board);sug(f.id+'o','Boarding · '+f.no,board,dep)}
+if(f.owner==='self'||db.settings.otherArrival){sug(f.id+'p','Deplaning · '+f.no,arr,plus(arr,f.deplane));if(f.claim)sug(f.id+'c','Baggage claim',plus(arr,f.deplane),plus(arr,f.deplane+f.claim))}
+if(f.rental){let rs=dt(dateTime(f.rental.date,f.rental.time));add('Pick up rental car · '+f.rental.company,rs,plus(rs,db.settings.rentalPickup),f.rental.company,trav)}
+});
+db.events.filter(e=>e.trip===t.id).forEach(e=>{add(e.name,e.start,e.end,e.location,e.type);if(e.travel&&!db.dismissed.includes(e.id+'t')){let start=plus(dt(e.start),-e.travel),o=db.overrides[e.id+'t'];add(o?.title||'Travel to '+e.name,o?.start||start.toISOString(),o?.end||e.start,o?.note||e.location,`${e.travel} min estimated travel`)}});
+events.sort((a,b)=>dt(a.start)-dt(b.start));if(!events.length){alert('No schedule events to export.');return}
+let lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BLUpoint//Travel Planner//EN','CALSCALE:GREGORIAN'];events.forEach((ev,i)=>{lines.push('BEGIN:VEVENT','UID:'+t.id+'-'+i+'@blupoint','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),'DTSTART:'+icsLocal(ev.start),'DTEND:'+icsLocal(ev.end),'SUMMARY:'+icsEscape(ev.title));if(ev.location)lines.push('LOCATION:'+icsEscape(ev.location));if(ev.description)lines.push('DESCRIPTION:'+icsEscape(ev.description));lines.push('END:VEVENT')});lines.push('END:VCALENDAR');let blob=new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(t.name||'blupoint-trip').replace(/[^a-z0-9-_]+/gi,'_')+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('export').onclick=()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=url;a.download='blupoint-backup.json';a.click();URL.revokeObjectURL(url)};
+$('reset').onclick=()=>{if(confirm('Clear BLUpoint data saved in this browser? Export a backup first if needed.')){db=blank();active=null;save();render();renderSettings()}};
+renderSettings();render();switchTab('trip');
+</script></body></html>
